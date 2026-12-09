@@ -24,6 +24,30 @@
           "value": "该猜想考察在给定形变参数范围内，每条相邻键的耦合严格为正能否保证整条链具有实谱。"
         }
       },
+      "review": {
+        "boundary_cases": "The written trigonometric domain is punctured at zero and excludes vanishing projector denominators, with a strict upper bound. The classical zero-angle limit has orthogonal projectors. The one-bond case and equal positive coefficients are included.",
+        "correspondence": {
+          "conclusion": "The asserted real spectrum is expressed by z.im=0 whenever a nonzero complex vector v satisfies H v=zv.",
+          "correspondence": "The basis index i represents weight i−S and base-(n+1) digits represent tensor weights. Kronecker products implement the coproduct and spectator equalities give the bond embeddings.",
+          "definitions": "Use (17) and (18) for the representation and coproduct, the Casimir (56) and defining equality in (57), the polynomial (60), and adjacent-site sum (22).",
+          "hypotheses": "The parameters satisfy n=2S≥1, 0≤s≤n, N≥2, 0<n|γ|<π, and every included projector denominator and every real bond coefficient satisfies the stated nonvanishing or positivity requirement.",
+          "reviewer": "site-review-qfb0q8gBHlueAWpBwT0OVZDapMhAF8rZlxwX4ziAFR4",
+          "scope": "Conjecture 3 is registered in the affirmative direction for the single-channel Hamiltonian (22), including equal positive couplings under Remark 9. TrureTuring’s later refutation is a separate contribution.",
+          "source_statement": "Andrei G. Bytsko, arXiv:0911.4476v3, p. 12, Conjecture 3, asserts that (22) has real spectrum for |γ|<π/(2S) if all couplings a_j are positive."
+        },
+        "dependencies": "Use arXiv:0911.4476v3, §2.1 pp. 5–7, Conjecture 3 p. 12 and Appendix A.2 pp. 13–14. The Lean citation is to claim and result at the fixed TrureTuring revision.",
+        "domains": "Local sites have n+1 complex coordinates, the tensor chain has (n+1)^N, and Fin (N−1) indexes all real couplings. The projector channel is fixed throughout each chain.",
+        "evidence": {
+          "audit_sha256": "ff51c891562b863c05032d54253ff15321a25362290a1d9350c580c0ea2fa7de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8864216b37e8d4b1360f3f7cd1d18cfd4f4cbd01c78ec8124673d4b8ae79f71"
+        },
+        "nonvacuity": "The cited result uses n=2, s=1, N=4, γ=arccos(4/5), and a=(1,1,1). Its angle and all required denominators are admissible and the eigenpair has a nonzero vector.",
+        "preparer": "site-publication-ce876879fa93f3b0e1595e4f489b523e3ac8c938",
+        "reviewer": "site-review-qfb0q8gBHlueAWpBwT0OVZDapMhAF8rZlxwX4ziAFR4",
+        "source_sha256": "ccdf24ce3f811ae571f59ddfca146a6c45b85e27b65d7060708ea6157281b5ef",
+        "target_digest": "e383d1aeb865bcbc70ad63379d4435303e7c76fb31a8d2b54c0ec788f87dc217"
+      },
       "source": {
         "authors": [
           "Andrei G. Bytsko"
@@ -34,7 +58,7 @@
         "revision": "ce876879fa93f3b0e1595e4f489b523e3ac8c938",
         "sha256": "ccdf24ce3f811ae571f59ddfca146a6c45b85e27b65d7060708ea6157281b5ef"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e383d1aeb865bcbc70ad63379d4435303e7c76fb31a8d2b54c0ec788f87dc217"
     }
   }
