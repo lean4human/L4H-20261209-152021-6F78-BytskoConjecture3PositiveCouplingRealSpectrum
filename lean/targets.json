@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152021-6F78-BytskoConjecture3PositiveCouplingRealSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Take an open chain of $N$ sites, each carrying the spin-$S$ representation $V^S$ of $U_q(\\mathfrak{sl}_2)$ with $q=e^{i\\gamma}$. Fix a spin channel $s$. Let $C_{S,S}=(\\pi_S\\otimes\\pi_S)\\Delta(C)$ be the two-site Casimir in Bytsko’s normalization, using (17) and (56). The projector onto the spin-$s$ summand is given by (60), with $[t]_\\gamma=\\sin(\\gamma t)/\\sin\\gamma$.\n\n$$P^{S,s}=\\prod_{\\substack{0\\le \\ell\\le 2S\\\\\\ell\\ne s}}\\frac{C_{S,S}-[\\ell]_\\gamma[\\ell+1]_\\gamma I}{[s-\\ell]_\\gamma[s+\\ell+1]_\\gamma}.$$\n\nLet $P^{S,s}_{j,j+1}$ act as this projector on the indicated pair and as the identity on the other sites. Under the assumptions below, does every complex eigenvalue of the Hamiltonian (22) $H=\\sum_{j=1}^{N-1}a_j P^{S,s}_{j,j+1}$ lie in $\\mathbb R$?",
+          "title": "Bytsko’s Conjecture 3 on real spectra of positively coupled quantum-group spin chains",
+          "value": "The conjecture asks whether positivity of each local coupling guarantees spectral reality for the full chain throughout the stated deformation range."
+        },
+        "zh": {
+          "statement": "取一条有 $N$ 个格点的开放链，每个格点承载 $U_q(\\mathfrak{sl}_2)$ 的自旋 $S$ 表示 $V^S$，其中 $q=e^{i\\gamma}$。固定一个自旋通道 $s$。取 Bytsko 的归一化，依式 (17) 和 (56) 定义双格点 Casimir 算子 $C_{S,S}=(\\pi_S\\otimes\\pi_S)\\Delta(C)$。投到自旋 $s$ 直和分量的投影算子由式 (60) 给出，其中 $[t]_\\gamma=\\sin(\\gamma t)/\\sin\\gamma$。\n\n$$P^{S,s}=\\prod_{\\substack{0\\le \\ell\\le 2S\\\\\\ell\\ne s}}\\frac{C_{S,S}-[\\ell]_\\gamma[\\ell+1]_\\gamma I}{[s-\\ell]_\\gamma[s+\\ell+1]_\\gamma}.$$\n\n令 $P^{S,s}_{j,j+1}$ 在指定的一对格点上作用为该投影，在其余格点上作用为恒等算子。在下列假设下，式 (22) 的哈密顿量 $H=\\sum_{j=1}^{N-1}a_j P^{S,s}_{j,j+1}$ 的所有复特征值是否都是实数？",
+          "title": "Bytsko 猜想 3：正耦合量子群自旋链的实谱",
+          "value": "该猜想考察在给定形变参数范围内，每条相邻键的耦合严格为正能否保证整条链具有实谱。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrei G. Bytsko"
+        ],
+        "locator": "Conclusion, Conjecture 3, p. 12 of arXiv:0911.4476v3.",
+        "path": "README.md",
+        "prior_credit": "Andrei G. Bytsko posed Conjecture 3. The TrureTuring Lean development later refuted it with a four-site spin-1 chain in the spin-1 channel at γ = arccos(4/5) with all three couplings equal to 1.",
+        "revision": "ce876879fa93f3b0e1595e4f489b523e3ac8c938",
+        "sha256": "ccdf24ce3f811ae571f59ddfca146a6c45b85e27b65d7060708ea6157281b5ef"
+      },
+      "state": "preparing",
+      "target_digest": "e383d1aeb865bcbc70ad63379d4435303e7c76fb31a8d2b54c0ec788f87dc217"
+    }
+  }
 }
