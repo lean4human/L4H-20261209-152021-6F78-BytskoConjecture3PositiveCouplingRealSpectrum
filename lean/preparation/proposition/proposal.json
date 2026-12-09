@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take an open chain of $N$ sites, each carrying the spin-$S$ representation $V^S$ of $U_q(\\mathfrak{sl}_2)$ with $q=e^{i\\gamma}$.",
+      "id": "spin-representation",
+      "lean_fragment": "noncomputable def BytskoConjecture3.qnum (γ t : ℝ) : ℝ := Real.sin (γ * t) / Real.sin γ\n\nnoncomputable def BytskoConjecture3.q (γ : ℝ) : ℂ := (Real.cos γ : ℂ) + Complex.I * (Real.sin γ : ℂ)\n\nnoncomputable def BytskoConjecture3.weight (n : ℕ) (i : Fin (n + 1)) : ℝ := (i.val : ℝ) - (n : ℝ) / 2\n\nnoncomputable def BytskoConjecture3.E (n : ℕ) (γ : ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  fun i j => if i.val = j.val + 1 then\n    (Real.sqrt (BytskoConjecture3.qnum γ ((n - j.val : ℕ) : ℝ) * BytskoConjecture3.qnum γ ((j.val + 1 : ℕ) : ℝ)) : ℂ)\n    else 0\n\nnoncomputable def BytskoConjecture3.F (n : ℕ) (γ : ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  fun i j => if j.val = i.val + 1 then\n    (Real.sqrt (BytskoConjecture3.qnum γ ((j.val : ℝ)) * BytskoConjecture3.qnum γ ((n - j.val + 1 : ℕ) : ℝ)) : ℂ)\n    else 0\n\nnoncomputable def BytskoConjecture3.K (n : ℕ) (γ : ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  Matrix.diagonal (fun i => BytskoConjecture3.q (γ * BytskoConjecture3.weight n i))\n\nnoncomputable def BytskoConjecture3.Kinv (n : ℕ) (γ : ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  Matrix.diagonal (fun i => BytskoConjecture3.q (-(γ * BytskoConjecture3.weight n i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_{S,S}=(\\pi_S\\otimes\\pi_S)\\Delta(C)$ be the two-site Casimir in Bytsko’s normalization, using (17) and (56).",
+      "id": "tensor-casimir",
+      "lean_fragment": "/-- The tensor Casimir from Bytsko's (17), (56), and the defining equality in (57). -/\nnoncomputable def BytskoConjecture3.tensorCasimir (n : ℕ) (γ : ℝ) :\n    Matrix (Fin (n + 1) × Fin (n + 1)) (Fin (n + 1) × Fin (n + 1)) ℂ :=\n  let de := Matrix.kroneckerMap (· * ·) (BytskoConjecture3.E n γ) (BytskoConjecture3.Kinv n γ) +\n    Matrix.kroneckerMap (· * ·) (BytskoConjecture3.K n γ) (BytskoConjecture3.E n γ)\n  let df := Matrix.kroneckerMap (· * ·) (BytskoConjecture3.F n γ) (BytskoConjecture3.Kinv n γ) +\n    Matrix.kroneckerMap (· * ·) (BytskoConjecture3.K n γ) (BytskoConjecture3.F n γ)\n  let dk := Matrix.kroneckerMap (· * ·) (BytskoConjecture3.K n γ) (BytskoConjecture3.K n γ)\n  let dki := Matrix.kroneckerMap (· * ·) (BytskoConjecture3.Kinv n γ) (BytskoConjecture3.Kinv n γ)\n  (1 / 2 : ℂ) • (de * df + df * de) -\n    ((Real.cos γ / (4 * Real.sin γ ^ 2) : ℝ) : ℂ) • ((dk - dki) * (dk - dki))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$P^{S,s}=\\prod_{\\substack{0\\le \\ell\\le 2S\\\\\\ell\\ne s}}\\frac{C_{S,S}-[\\ell]_\\gamma[\\ell+1]_\\gamma I}{[s-\\ell]_\\gamma[s+\\ell+1]_\\gamma}.$$",
+      "id": "spin-projector",
+      "lean_fragment": "noncomputable def BytskoConjecture3.casimirValue (γ : ℝ) (l : ℕ) : ℝ := BytskoConjecture3.qnum γ (l : ℝ) * BytskoConjecture3.qnum γ ((l + 1 : ℕ) : ℝ)\n\nnoncomputable def BytskoConjecture3.orderedProduct {α : Type} [Monoid α] (f : ℕ → α) : ℕ → α\n  | 0 => 1\n  | k + 1 => BytskoConjecture3.orderedProduct f k * f k\n\n/-- The spin-s projector from Bytsko's (60), with n = 2S. -/\nnoncomputable def BytskoConjecture3.projector (n s : ℕ) (γ : ℝ) :\n    Matrix (Fin (n + 1) × Fin (n + 1)) (Fin (n + 1) × Fin (n + 1)) ℂ :=\n  BytskoConjecture3.orderedProduct (fun l =>\n    if l ≠ s then\n      ((BytskoConjecture3.qnum γ ((s : ℝ) - l) * BytskoConjecture3.qnum γ ((s + l + 1 : ℕ) : ℝ))⁻¹ : ℂ) •\n        (BytskoConjecture3.tensorCasimir n γ - (BytskoConjecture3.casimirValue γ l : ℂ) • 1)\n    else 1) (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P^{S,s}_{j,j+1}$ act as this projector on the indicated pair and as the identity on the other sites.",
+      "id": "open-chain-hamiltonian",
+      "lean_fragment": "noncomputable def BytskoConjecture3.siteOperator {R : Type} [Zero R] {n N : ℕ} (m : Fin (N - 1))\n    (P : Matrix (Fin (n + 1) × Fin (n + 1)) (Fin (n + 1) × Fin (n + 1)) R) :\n    Matrix (Fin ((n + 1) ^ N)) (Fin ((n + 1) ^ N)) R :=\n  fun x y =>\n    if (∀ k : Fin N, k ≠ ⟨m.val, by omega⟩ → k ≠ ⟨m.val + 1, by omega⟩ →\n        BytskoConjecture3.digit x k = BytskoConjecture3.digit y k) then\n      P (BytskoConjecture3.digit x ⟨m.val, by omega⟩, BytskoConjecture3.digit x ⟨m.val + 1, by omega⟩)\n        (BytskoConjecture3.digit y ⟨m.val, by omega⟩, BytskoConjecture3.digit y ⟨m.val + 1, by omega⟩)\n    else 0\n\n/-- The open-chain Hamiltonian in Bytsko's (22). -/\nnoncomputable def BytskoConjecture3.hamiltonian (n s N : ℕ) (γ : ℝ) (a : Fin (N - 1) → ℝ) :\n    Matrix (Fin ((n + 1) ^ N)) (Fin ((n + 1) ^ N)) ℂ :=\n  ∑ m, (a m : ℂ) • BytskoConjecture3.siteOperator m (BytskoConjecture3.projector n s γ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $2S$ be a positive integer, $s\\in\\{0,\\ldots,2S\\}$, and $N\\ge 2$ be an integer. Take real $\\gamma$ with $0<|\\gamma|<\\pi/(2S)$ on the domain of the trigonometric formula.",
+      "id": "spin-length-angle-domain",
+      "lean_fragment": "noncomputable def wishpool_target_prop : Prop :=\n  ∀ (n s N : ℕ) (γ : ℝ),\n    1 ≤ n → s ≤ n → 2 ≤ N → 0 < |γ| → n * |γ| < Real.pi →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $\\ell\\in\\{0,\\ldots,2S\\}$ with $\\ell\\ne s$, require $[s-\\ell]_\\gamma[s+\\ell+1]_\\gamma\\ne0$.",
+      "id": "nonsingular-projector-domain",
+      "lean_fragment": "    (∀ l : ℕ, l ≤ n → l ≠ s →\n      BytskoConjecture3.qnum γ ((s : ℝ) - l) * BytskoConjecture3.qnum γ ((s + l + 1 : ℕ) : ℝ) ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $a_j$ is real and strictly positive. Formula (22) allows the couplings to be equal.",
+      "id": "strictly-positive-couplings",
+      "lean_fragment": "    ∀ (a : Fin (N - 1) → ℝ), (∀ m, 0 < a m) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the assumptions below, does every complex eigenvalue of the Hamiltonian (22) $H=\\sum_{j=1}^{N-1}a_j P^{S,s}_{j,j+1}$ lie in $\\mathbb R$?",
+      "id": "real-spectrum-conclusion",
+      "lean_fragment": "    ∀ (v : Fin ((n + 1) ^ N) → ℂ) (z : ℂ), v ≠ 0 →\n      BytskoConjecture3.hamiltonian n s N γ a *ᵥ v = z • v → z.im = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce876879fa93f3b0e1595e4f489b523e3ac8c938",
+  "reading": {
+    "en": {
+      "contribution": "The target realizes (22) as a finite matrix in the tensor weight basis and asserts spectral reality for all positive coupling assignments on the nonsingular domain of (60).",
+      "credit": "Andrei G. Bytsko posed Conjecture 3 in the conclusion of arXiv:0911.4476v3, dated 10 February 2010. TrureTuring formalized the later counterexample in QuantumGroupChainRealSpectrumRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Bytsko’s short-chain examples motivated asking whether positivity of each bond suffices to give real eigenvalues throughout the admissible deformation range.",
+      "statement": "Take an open chain of $N$ sites, each carrying the spin-$S$ representation $V^S$ of $U_q(\\mathfrak{sl}_2)$ with $q=e^{i\\gamma}$. Fix a spin channel $s$. Let $C_{S,S}=(\\pi_S\\otimes\\pi_S)\\Delta(C)$ be the two-site Casimir in Bytsko’s normalization, using (17) and (56). The projector onto the spin-$s$ summand is given by (60), with $[t]_\\gamma=\\sin(\\gamma t)/\\sin\\gamma$.\n\n$$P^{S,s}=\\prod_{\\substack{0\\le \\ell\\le 2S\\\\\\ell\\ne s}}\\frac{C_{S,S}-[\\ell]_\\gamma[\\ell+1]_\\gamma I}{[s-\\ell]_\\gamma[s+\\ell+1]_\\gamma}.$$\n\nLet $P^{S,s}_{j,j+1}$ act as this projector on the indicated pair and as the identity on the other sites. Under the assumptions below, does every complex eigenvalue of the Hamiltonian (22) $H=\\sum_{j=1}^{N-1}a_j P^{S,s}_{j,j+1}$ lie in $\\mathbb R$?",
+      "title": "Bytsko’s Conjecture 3 on real spectra of positively coupled quantum-group spin chains"
+    },
+    "zh": {
+      "contribution": "冻结目标在张量积权基中实现式 (22) 的有限矩阵，并断言在式 (60) 的固定通道投影有定义时，任意严格正耦合均给出实谱。",
+      "credit": "Andrei G. Bytsko 在 arXiv:0911.4476v3（2010 年 2 月 10 日）的结语提出猜想 3。TrureTuring 随后在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 QuantumGroupChainRealSpectrumRefutation.result 中形式化了四格点反例。",
+      "motivation": "Bytsko 从短链结果出发，提出在允许的形变参数范围内，每条键的耦合严格为正是否足以保证开放链具有实谱。",
+      "statement": "取一条有 $N$ 个格点的开放链，每个格点承载 $U_q(\\mathfrak{sl}_2)$ 的自旋 $S$ 表示 $V^S$，其中 $q=e^{i\\gamma}$。固定一个自旋通道 $s$。取 Bytsko 的归一化，依式 (17) 和 (56) 定义双格点 Casimir 算子 $C_{S,S}=(\\pi_S\\otimes\\pi_S)\\Delta(C)$。投到自旋 $s$ 直和分量的投影算子由式 (60) 给出，其中 $[t]_\\gamma=\\sin(\\gamma t)/\\sin\\gamma$。\n\n$$P^{S,s}=\\prod_{\\substack{0\\le \\ell\\le 2S\\\\\\ell\\ne s}}\\frac{C_{S,S}-[\\ell]_\\gamma[\\ell+1]_\\gamma I}{[s-\\ell]_\\gamma[s+\\ell+1]_\\gamma}.$$\n\n令 $P^{S,s}_{j,j+1}$ 在指定的一对格点上作用为该投影，在其余格点上作用为恒等算子。在下列假设下，式 (22) 的哈密顿量 $H=\\sum_{j=1}^{N-1}a_j P^{S,s}_{j,j+1}$ 的所有复特征值是否都是实数？",
+      "title": "Bytsko 猜想 3：正耦合量子群自旋链的实谱"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152021-6F78-BytskoConjecture3PositiveCouplingRealSpectrum",
+  "review_scope": {
+    "boundary_cases": "The written trigonometric domain is punctured at zero and excludes vanishing projector denominators, with a strict upper bound. The classical zero-angle limit has orthogonal projectors. The one-bond case and equal positive coefficients are included.",
+    "correspondence": {
+      "conclusion": "The asserted real spectrum is expressed by z.im=0 whenever a nonzero complex vector v satisfies H v=zv.",
+      "correspondence": "The basis index i represents weight i−S and base-(n+1) digits represent tensor weights. Kronecker products implement the coproduct and spectator equalities give the bond embeddings.",
+      "definitions": "Use (17) and (18) for the representation and coproduct, the Casimir (56) and defining equality in (57), the polynomial (60), and adjacent-site sum (22).",
+      "hypotheses": "The parameters satisfy n=2S≥1, 0≤s≤n, N≥2, 0<n|γ|<π, and every included projector denominator and every real bond coefficient satisfies the stated nonvanishing or positivity requirement.",
+      "reviewer": "site-review-qfb0q8gBHlueAWpBwT0OVZDapMhAF8rZlxwX4ziAFR4",
+      "scope": "Conjecture 3 is registered in the affirmative direction for the single-channel Hamiltonian (22), including equal positive couplings under Remark 9. TrureTuring’s later refutation is a separate contribution.",
+      "source_statement": "Andrei G. Bytsko, arXiv:0911.4476v3, p. 12, Conjecture 3, asserts that (22) has real spectrum for |γ|<π/(2S) if all couplings a_j are positive."
+    },
+    "dependencies": "Use arXiv:0911.4476v3, §2.1 pp. 5–7, Conjecture 3 p. 12 and Appendix A.2 pp. 13–14. The Lean citation is to claim and result at the fixed TrureTuring revision.",
+    "domains": "Local sites have n+1 complex coordinates, the tensor chain has (n+1)^N, and Fin (N−1) indexes all real couplings. The projector channel is fixed throughout each chain.",
+    "nonvacuity": "The cited result uses n=2, s=1, N=4, γ=arccos(4/5), and a=(1,1,1). Its angle and all required denominators are admissible and the eigenpair has a nonzero vector.",
+    "preparer": "site-publication-ce876879fa93f3b0e1595e4f489b523e3ac8c938",
+    "reviewer": "site-review-qfb0q8gBHlueAWpBwT0OVZDapMhAF8rZlxwX4ziAFR4",
+    "source_sha256": "ccdf24ce3f811ae571f59ddfca146a6c45b85e27b65d7060708ea6157281b5ef",
+    "target_digest": "e383d1aeb865bcbc70ad63379d4435303e7c76fb31a8d2b54c0ec788f87dc217"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrei G. Bytsko"
+    ],
+    "locator": "Conclusion, Conjecture 3, p. 12 of arXiv:0911.4476v3.",
+    "path": "README.md",
+    "prior_credit": "Andrei G. Bytsko posed Conjecture 3. The TrureTuring Lean development later refuted it with a four-site spin-1 chain in the spin-1 channel at γ = arccos(4/5) with all three couplings equal to 1.",
+    "revision": "ce876879fa93f3b0e1595e4f489b523e3ac8c938",
+    "sha256": "ccdf24ce3f811ae571f59ddfca146a6c45b85e27b65d7060708ea6157281b5ef"
+  },
+  "source_digest": "ccdf24ce3f811ae571f59ddfca146a6c45b85e27b65d7060708ea6157281b5ef",
+  "sources": {
+    "README.md": {
+      "sha256": "ccdf24ce3f811ae571f59ddfca146a6c45b85e27b65d7060708ea6157281b5ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse\nimport Mathlib.LinearAlgebra.Matrix.Kronecker\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.Tactic.IntervalCases\nimport Mathlib.Tactic.NormNum.RealSqrt\n\nopen scoped BigOperators Matrix\nopen Matrix\n\nnoncomputable def BytskoConjecture3.digit {n N : ℕ} (x : Fin ((n + 1) ^ N)) (k : Fin N) : Fin (n + 1) :=\n  ⟨x.val / (n + 1) ^ (N - 1 - k.val) % (n + 1), by\n    exact Nat.mod_lt _ (by omega)⟩\n\nnoncomputable def BytskoConjecture3.qnum (γ t : ℝ) : ℝ := Real.sin (γ * t) / Real.sin γ\n\nnoncomputable def BytskoConjecture3.q (γ : ℝ) : ℂ := (Real.cos γ : ℂ) + Complex.I * (Real.sin γ : ℂ)\n\nnoncomputable def BytskoConjecture3.weight (n : ℕ) (i : Fin (n + 1)) : ℝ := (i.val : ℝ) - (n : ℝ) / 2\n\nnoncomputable def BytskoConjecture3.E (n : ℕ) (γ : ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  fun i j => if i.val = j.val + 1 then\n    (Real.sqrt (BytskoConjecture3.qnum γ ((n - j.val : ℕ) : ℝ) * BytskoConjecture3.qnum γ ((j.val + 1 : ℕ) : ℝ)) : ℂ)\n    else 0\n\nnoncomputable def BytskoConjecture3.F (n : ℕ) (γ : ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  fun i j => if j.val = i.val + 1 then\n    (Real.sqrt (BytskoConjecture3.qnum γ ((j.val : ℝ)) * BytskoConjecture3.qnum γ ((n - j.val + 1 : ℕ) : ℝ)) : ℂ)\n    else 0\n\nnoncomputable def BytskoConjecture3.K (n : ℕ) (γ : ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  Matrix.diagonal (fun i => BytskoConjecture3.q (γ * BytskoConjecture3.weight n i))\n\nnoncomputable def BytskoConjecture3.Kinv (n : ℕ) (γ : ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  Matrix.diagonal (fun i => BytskoConjecture3.q (-(γ * BytskoConjecture3.weight n i)))\n\n/-- The tensor Casimir from Bytsko's (17), (56), and the defining equality in (57). -/\nnoncomputable def BytskoConjecture3.tensorCasimir (n : ℕ) (γ : ℝ) :\n    Matrix (Fin (n + 1) × Fin (n + 1)) (Fin (n + 1) × Fin (n + 1)) ℂ :=\n  let de := Matrix.kroneckerMap (· * ·) (BytskoConjecture3.E n γ) (BytskoConjecture3.Kinv n γ) +\n    Matrix.kroneckerMap (· * ·) (BytskoConjecture3.K n γ) (BytskoConjecture3.E n γ)\n  let df := Matrix.kroneckerMap (· * ·) (BytskoConjecture3.F n γ) (BytskoConjecture3.Kinv n γ) +\n    Matrix.kroneckerMap (· * ·) (BytskoConjecture3.K n γ) (BytskoConjecture3.F n γ)\n  let dk := Matrix.kroneckerMap (· * ·) (BytskoConjecture3.K n γ) (BytskoConjecture3.K n γ)\n  let dki := Matrix.kroneckerMap (· * ·) (BytskoConjecture3.Kinv n γ) (BytskoConjecture3.Kinv n γ)\n  (1 / 2 : ℂ) • (de * df + df * de) -\n    ((Real.cos γ / (4 * Real.sin γ ^ 2) : ℝ) : ℂ) • ((dk - dki) * (dk - dki))\n\nnoncomputable def BytskoConjecture3.casimirValue (γ : ℝ) (l : ℕ) : ℝ := BytskoConjecture3.qnum γ (l : ℝ) * BytskoConjecture3.qnum γ ((l + 1 : ℕ) : ℝ)\n\nnoncomputable def BytskoConjecture3.orderedProduct {α : Type} [Monoid α] (f : ℕ → α) : ℕ → α\n  | 0 => 1\n  | k + 1 => BytskoConjecture3.orderedProduct f k * f k\n\n/-- The spin-s projector from Bytsko's (60), with n = 2S. -/\nnoncomputable def BytskoConjecture3.projector (n s : ℕ) (γ : ℝ) :\n    Matrix (Fin (n + 1) × Fin (n + 1)) (Fin (n + 1) × Fin (n + 1)) ℂ :=\n  BytskoConjecture3.orderedProduct (fun l =>\n    if l ≠ s then\n      ((BytskoConjecture3.qnum γ ((s : ℝ) - l) * BytskoConjecture3.qnum γ ((s + l + 1 : ℕ) : ℝ))⁻¹ : ℂ) •\n        (BytskoConjecture3.tensorCasimir n γ - (BytskoConjecture3.casimirValue γ l : ℂ) • 1)\n    else 1) (n + 1)\n\nnoncomputable def BytskoConjecture3.siteOperator {R : Type} [Zero R] {n N : ℕ} (m : Fin (N - 1))\n    (P : Matrix (Fin (n + 1) × Fin (n + 1)) (Fin (n + 1) × Fin (n + 1)) R) :\n    Matrix (Fin ((n + 1) ^ N)) (Fin ((n + 1) ^ N)) R :=\n  fun x y =>\n    if (∀ k : Fin N, k ≠ ⟨m.val, by omega⟩ → k ≠ ⟨m.val + 1, by omega⟩ →\n        BytskoConjecture3.digit x k = BytskoConjecture3.digit y k) then\n      P (BytskoConjecture3.digit x ⟨m.val, by omega⟩, BytskoConjecture3.digit x ⟨m.val + 1, by omega⟩)\n        (BytskoConjecture3.digit y ⟨m.val, by omega⟩, BytskoConjecture3.digit y ⟨m.val + 1, by omega⟩)\n    else 0\n\n/-- The open-chain Hamiltonian in Bytsko's (22). -/\nnoncomputable def BytskoConjecture3.hamiltonian (n s N : ℕ) (γ : ℝ) (a : Fin (N - 1) → ℝ) :\n    Matrix (Fin ((n + 1) ^ N)) (Fin ((n + 1) ^ N)) ℂ :=\n  ∑ m, (a m : ℂ) • BytskoConjecture3.siteOperator m (BytskoConjecture3.projector n s γ)\n\n/-- Bytsko's Conjecture 3 on the domain of the trigonometric projector formula. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (n s N : ℕ) (γ : ℝ),\n    1 ≤ n → s ≤ n → 2 ≤ N → 0 < |γ| → n * |γ| < Real.pi →\n    (∀ l : ℕ, l ≤ n → l ≠ s →\n      BytskoConjecture3.qnum γ ((s : ℝ) - l) * BytskoConjecture3.qnum γ ((s + l + 1 : ℕ) : ℝ) ≠ 0) →\n    ∀ (a : Fin (N - 1) → ℝ), (∀ m, 0 < a m) →\n    ∀ (v : Fin ((n + 1) ^ N) → ℂ) (z : ℂ), v ≠ 0 →\n      BytskoConjecture3.hamiltonian n s N γ a *ᵥ v = z • v → z.im = 0\n",
+    "state": "preparing",
+    "target_digest": "e383d1aeb865bcbc70ad63379d4435303e7c76fb31a8d2b54c0ec788f87dc217"
+  },
+  "target_id": "proposition"
+}

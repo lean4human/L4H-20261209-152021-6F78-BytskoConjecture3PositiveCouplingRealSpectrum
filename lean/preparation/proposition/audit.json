@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The entry guards make E vanish on the highest weight and F vanish on the lowest weight, as prescribed by (18).",
+      "clause": "spin-representation",
+      "conclusion": "The local complex state space has dimension n+1. The phase and generators coincide with Bytsko’s weight-basis representation.",
+      "definitions": "The basis label j has weight k=j−S. The row and column guards in E and F shift k by one with factors [S∓k]γ[S±k+1]γ. K and Kinv use the phases exp(±iγk).",
+      "dependencies": "The q-number and the standard representation are specified around (18), §2.1 p. 5, after the coproduct in (17).",
+      "hypotheses": "The range 0<n|γ|<π gives sin γ≠0 and positive q-numbers for the integer arguments 1 through n in the nonzero ladder entries.",
+      "nonvacuity": "For n=1 and γ=π/4 both ladder matrices have a nonzero entry because [1]γ=1, and K is a two by two diagonal matrix.",
+      "quantifiers": "The theorem ranges over positive integral n=2S, with one representation fixed by n and γ and used at each of the N sites.",
+      "scope_and_credit": "The matrices are from Bytsko’s original spin-chain conventions. The later TrureTuring witness specializes the same matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero angle the trigonometric coefficient in (56) is singular as written. The target takes the defined expression on the punctured range.",
+      "clause": "tensor-casimir",
+      "conclusion": "The matrix is the image of Δ(C), the defining equality of (57). The printed expansion differs in a cross term. Equation (17) yields FK ⊗ K⁻¹E as the partner of KE ⊗ FK⁻¹.",
+      "definitions": "The four Kronecker expressions realize Δ(E), Δ(F), Δ(K), and Δ(K⁻¹) from (17). Matrix multiplication implements the symmetrized product and the square in (56).",
+      "dependencies": "Use equations (17) and (18) on p. 5 together with the Casimir (56) and the defining equality in (57) on p. 13.",
+      "hypotheses": "The nonzero-angle bound for n≥1 implies −π<γ<π and sin γ≠0, so cos γ/(4 sin² γ) is defined.",
+      "nonvacuity": "At the witness γ=arccos(4/5), sin γ=3/5, so the scalar coefficient and both representation matrices in the tensor expression are defined.",
+      "quantifiers": "The coproduct formula is evaluated for each n and γ on the ordered tensor product of two copies of the site representation.",
+      "scope_and_credit": "Bytsko supplies the coproduct and Casimir. The TrureTuring archive for issue #20040 documents the discrepancy in the expanded right-hand side of (57).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both extremal channels s=0 and s=n are included under the same denominator check. The factor ℓ=s is omitted in the paper and contributes the identity in Lean.",
+      "clause": "spin-projector",
+      "conclusion": "The factors are polynomials in the same matrix, so multiplying them in increasing ℓ gives the spin-s projector (60).",
+      "definitions": "Each numerator subtracts [ℓ]γ[ℓ+1]γ times the identity from C. The scalar is the inverse of [s−ℓ]γ[s+ℓ+1]γ, with the subtraction formed over the reals.",
+      "dependencies": "The Casimir values are given in Appendix A.2, p. 13, and the polynomial and its singularity restriction are on p. 14.",
+      "hypotheses": "The product uses a defined q-number and every scalar factor used as a denominator is nonzero at the selected angle.",
+      "nonvacuity": "For n=2 and s=1 the nontrivial factors have ℓ=0 and ℓ=2. The cited theorem checks both denominators at γ=arccos(4/5).",
+      "quantifiers": "For fixed n, s, and γ there is one factor per integer ℓ from 0 through n with ℓ≠s. The Lean loop inserts the identity at ℓ=s.",
+      "scope_and_credit": "The paper specifies the generally nonorthogonal projector onto V^s along the other summands. Each bond in Conjecture 3 uses that same channel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=2 there is one bond. At the last index the pair consists of the final two sites, in agreement with the free boundary conditions described in §2.1.",
+      "clause": "open-chain-hamiltonian",
+      "conclusion": "The matrix is the single-channel open-chain Hamiltonian (22). Its zero-based bond m corresponds to the paper’s j=m+1.",
+      "definitions": "Base-(n+1) digits encode the tensor basis. The indicated two digits select the row and column of the projector. Equality of each spectator digit gives the identity there.",
+      "dependencies": "Section 2.1 p. 6 defines the two-site embedding immediately before (22). The digits and spectator equalities implement exactly that embedding.",
+      "hypotheses": "N≥2 gives the length and adjacent pairs, and the same n, s, and γ specify the projector for every summand.",
+      "nonvacuity": "At n=2 and N=4 the state space has dimension 81 and the sum contains three terms, which are all present in the cited example.",
+      "quantifiers": "For fixed n, s, N, and γ the sum ranges over the N−1 bonds and uses one coefficient on each bond.",
+      "scope_and_credit": "Bytsko’s Conjecture 3 references (22), which uses one channel throughout. Section 2.4 studies the multi-channel Hamiltonian (42).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper angle cutoff is strict. At γ=0 the sine quotient is read by continuity and the classical spin projectors are orthogonal, giving a Hermitian matrix for real couplings.",
+      "clause": "spin-length-angle-domain",
+      "conclusion": "The angle bound and structural assumptions apply to every instance for which the conditional spectral claim is made.",
+      "definitions": "Natural n is the positive integer 2S, while s and N are integers. Multiplication by the positive n makes n|γ|<π equivalent to |γ|<π/(2S).",
+      "dependencies": "Section 2.1 p. 5 specifies the spin and angle range. Appendix A.2 supplies the formula domain and §2.4 p. 11 recognizes the undeformed point.",
+      "hypotheses": "The assumptions are n≥1, s≤n, N≥2 and 0<|γ|<π/n. The sign of the real deformation angle is unrestricted.",
+      "nonvacuity": "The n=2, s=1, N=4 witness has γ=arccos(4/5) strictly between zero and π/2 and so satisfies the displayed bounds.",
+      "quantifiers": "The outer quantifiers select n, s, N and real γ before coupling assignments and eigenpairs. Each fixed s is used uniformly on the chain.",
+      "scope_and_credit": "Conjecture 3 is registered as the affirmative claim on the domain of the written projector formula. The excluded classical point has real spectrum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ℓ=s factor is omitted. A vanishing denominator for an included factor is outside the formula domain even though Lean field inversion is total.",
+      "clause": "nonsingular-projector-domain",
+      "conclusion": "The spectral assertion applies on the domain of the displayed projector for the chosen channel, where all included factor inverses are defined.",
+      "definitions": "The guarded scalar [s−ℓ]γ[s+ℓ+1]γ is the denominator of exactly that factor in the product (60).",
+      "dependencies": "The exclusion is stated immediately after (60), Appendix A.2 p. 14. The target expresses it directly through the displayed factor denominator.",
+      "hypotheses": "The q-number is defined by the preceding nonzero-angle hypothesis. The projector additionally requires all denominators used in its product to be nonzero.",
+      "nonvacuity": "The cited result checks both needed factors for s=1 at n=2. At n=1, s=0, γ=π/4 the sole denominator is [−1]γ[2]γ=−√2.",
+      "quantifiers": "After the angle and channel have been selected, the denominator check ranges over each natural ℓ≤n different from s.",
+      "scope_and_credit": "The formula-domain condition comes from Bytsko. TrureTuring verifies that its witness is within this very domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative coefficients fail the strict inequality. Equal positive entries are allowed for every admitted length, including N=2.",
+      "clause": "strictly-positive-couplings",
+      "conclusion": "The implication asserts real spectrum for all positive assignments. A positive constant assignment is one such assignment.",
+      "definitions": "The coupling assignment is a function from Fin (N−1) to ℝ. Its values are used as complex scalars multiplying the bond projectors in the sum.",
+      "dependencies": "Strict positivity is stated on p. 12 in Conjecture 3. Equation (22) is on p. 6 and the homogeneous convention is in Remark 9 on p. 7.",
+      "hypotheses": "Conjecture 3 asks for strictly positive coefficients. Equation (22) allows real assignments, and Remark 9 explicitly includes homogeneous couplings.",
+      "nonvacuity": "For the four-site chain the assignment a=(1,1,1) satisfies all three inequalities and is the one passed to the universal claim by result.",
+      "quantifiers": "At every admissible n, s, N and γ the target quantifies over every assignment of real numbers to the N−1 bonds and requires positivity at each index.",
+      "scope_and_credit": "Inhomogeneous coupling names Bytsko’s variable-coefficient family. The homogeneous TrureTuring counterexample belongs to that family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue counts whenever it has a nonzero eigenvector, and repeated eigenvalues are covered without assuming diagonalizability.",
+      "clause": "real-spectrum-conclusion",
+      "conclusion": "Every eigenvalue is real in the affirmative direction of the conjecture. A single eligible nonreal eigenvalue gives its negation.",
+      "definitions": "For this finite complex matrix, a nonzero vector satisfying H v=zv makes z an eigenvalue. The value z.im=0 characterizes the real line in ℂ.",
+      "dependencies": "Equation (3), §1.1, describes the spectrum by eigenpairs. Section 2.2 treats finite-dimensional spectra and Conjecture 3 p. 12 asserts reality for (22).",
+      "hypotheses": "The premises v≠0 and H *ᵥ v=z • v are the eigenpair condition after the parameter and positive-coupling restrictions.",
+      "nonvacuity": "The chain space has positive finite dimension. In the witness the upstream theorem explicitly supplies a nonzero vector and an eigenvalue with nonzero imaginary part.",
+      "quantifiers": "Once the preceding hypotheses hold, the final quantifiers range over every complex vector v and complex scalar z. The implication tests every such pair.",
+      "scope_and_credit": "Bytsko posed the affirmative claim. At the fixed revision TrureTuring’s result proves its negation via the four-site spin-1 example.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8864216b37e8d4b1360f3f7cd1d18cfd4f4cbd01c78ec8124673d4b8ae79f71",
+  "repository": "lean4human/L4H-20261209-152021-6F78-BytskoConjecture3PositiveCouplingRealSpectrum",
+  "reviewer_operation": "site-review-qfb0q8gBHlueAWpBwT0OVZDapMhAF8rZlxwX4ziAFR4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 12 conjecture asserts reality of the complete spectrum of (22) under the deformation bound and strict positivity of every bond. Section 2.1 fixes the spin representations, tensor embeddings, one channel and homogeneous inclusion. Appendix A.2 supplies the defining coproduct Casimir and polynomial (60) with its singularity exclusion. The eight clauses anchor all these objects, assumptions and the affirmative conclusion to the frozen README and Lean bytes. The Casimir uses the defining equality of (57), and the zero-angle limit is classical and Hermitian. The fixed TrureTuring result is a refutation of the same universal claim.",
+  "source_digest": "ccdf24ce3f811ae571f59ddfca146a6c45b85e27b65d7060708ea6157281b5ef",
+  "target_id": "proposition"
+}
